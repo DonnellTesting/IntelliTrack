@@ -1,7 +1,10 @@
-Django==5.2.9
+# Application framework
+Django==4.2.30
 django-multiselectfield==1.0.1
-python-dotenv==1.2.1
+
+# ImageField support
+Pillow>=10.0.0,<11.0.0
+
+# Production server and static file serving (also used by Docker deployment)
 gunicorn>=21.2
 whitenoise>=6.6
-Pillow>=10.0.0,<11.0.0
-python-docx>=0.8.12

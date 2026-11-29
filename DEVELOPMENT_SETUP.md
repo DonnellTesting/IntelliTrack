@@ -7,7 +7,7 @@ This guide covers the current local Django project. It records known setup issue
 - Django settings point to the root-level `db.sqlite3` SQLite database.
 - User roles defined in `accounts/models.py` are `student`, `instructor`, `company`, and `admin`. The UI calls `instructor` a teacher and `company` a supervisor; there is no separate supervisor role.
 - `student/models.py` imports `multiselectfield`. It is in `requirements.txt`, but the existing `venv` was missing the package during the last environment review.
-- `requirements.txt` pins Django 5.2.9, while the existing virtual environment previously reported Django 4.2.30. Choose and document the intended Django version before creating a replacement environment.
+- `requirements.txt` pins Django 4.2.30 to match the project's stated runtime. Recheck this pin if the intended runtime changes.
 - The student migration history has had local edits and deletions. Review `git status` and resolve the migration history before relying on a clean database migration. Do not delete or rewrite migrations to make a reset appear successful.
 - `settings.py` currently contains credentials and a Django secret key. Do not commit real secrets; move them to environment variables and rotate any credential that has been exposed.
 
@@ -21,7 +21,7 @@ python --version
 python -m django --version
 ```
 
-Before installing dependencies into a new environment, confirm the intended Django version. The repository requirements currently install Django 5.2.9:
+Install the reviewed dependencies into a new environment with:
 
 ```bash
 python -m pip install -r requirements.txt
