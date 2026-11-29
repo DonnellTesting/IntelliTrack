@@ -1,0 +1,28 @@
+# Python bytecode and local tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+.env/
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django local data and generated files
+/db.sqlite3*
+/db copy.sqlite3
+/backups/
+/media/
+/staticfiles/
+
+# macOS
+.DS_Store
+._*
+
+# Editors
+.idea/
