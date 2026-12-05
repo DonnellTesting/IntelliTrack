@@ -9,6 +9,8 @@ env/
 .env/
 .env.*
 !.env.example
+# Local Django settings may contain machine-specific configuration or secrets.
+/ojt_tracker/settings.py
 .pytest_cache/
 .coverage
 htmlcov/
