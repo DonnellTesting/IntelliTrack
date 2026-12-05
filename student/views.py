@@ -51,13 +51,15 @@ def dashboard(request):
     # Individual student data
     student_data = []
     for student in students:
+        student_user = student.student
+        display_name = student_user.get_full_name().strip() or student_user.username or "?"
         progress_logs = student.progress_logs.all()
         student_hours = progress_logs.aggregate(total=Sum('hours_worked'))['total'] or 0
         student_avg_rating = progress_logs.aggregate(avg=Avg('performance_rating'))['avg'] or 0
 
         student_data.append({
-            'name': student.student.get_full_name(),
-            'initials': student.student.get_full_name().split()[0][0],
+            'name': display_name,
+            'initials': display_name[0].upper(),
             'hours': student_hours,
             'completion_pct': round(student_hours / MAX_HOURS * 100, 1),
             'completion_remaining': round(100 - (student_hours / MAX_HOURS * 100), 1),
